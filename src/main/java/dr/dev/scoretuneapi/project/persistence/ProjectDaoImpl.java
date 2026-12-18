@@ -22,7 +22,9 @@ public interface ProjectDaoImpl extends ProjectDao, JpaRepository<Project, UUID>
     Page<Project> findAll(Pageable pageable);
 
     @Override
-    @EntityGraph(attributePaths = {"artists", "tracks"})
+    // Tracks are loaded lazily, by a second query: fetching them in the same join as
+    // artists repeats each track once per main artist (DRD-67).
+    @EntityGraph(attributePaths = {"artists"})
     Optional<Project> findDetailedById(UUID id);
 
     @Override
